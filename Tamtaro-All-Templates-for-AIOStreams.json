@@ -3533,13 +3533,23 @@
           "enabled": true
         },
         {
-          "__if": "inputs.LanguagePassthrough.language != none and !inputs.LanguagePassthrough.languagePin and !inputs.LanguagePassthrough.languageAnimeOnly",
+          "__if": "inputs.LanguagePassthrough.language != none and !inputs.LanguagePassthrough.languagePin and !inputs.LanguagePassthrough.languageAnimeOnly and inputs.LanguagePassthrough.language != Portuguese (Brazil)",
           "expression": "/*Top {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded')",
           "enabled": true
         },
         {
-          "__if": "inputs.LanguagePassthrough.language != none and inputs.LanguagePassthrough.languagePin and !inputs.LanguagePassthrough.languageAnimeOnly",
+          "__if": "inputs.LanguagePassthrough.language == Portuguese (Brazil) and !inputs.LanguagePassthrough.languagePin and !inputs.LanguagePassthrough.languageAnimeOnly",
+          "expression": "/*Top {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded')",
+          "enabled": true
+        },
+        {
+          "__if": "inputs.LanguagePassthrough.language != none and inputs.LanguagePassthrough.languagePin and !inputs.LanguagePassthrough.languageAnimeOnly and inputs.LanguagePassthrough.language != Portuguese (Brazil)",
           "expression": "/*Pin {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ pin(passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded'), 'top')",
+          "enabled": true
+        },
+        {
+          "__if": "inputs.LanguagePassthrough.language == Portuguese (Brazil) and inputs.LanguagePassthrough.languagePin and !inputs.LanguagePassthrough.languageAnimeOnly",
+          "expression": "/*Pin {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ pin(passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded'), 'top')",
           "enabled": true
         },
         {
