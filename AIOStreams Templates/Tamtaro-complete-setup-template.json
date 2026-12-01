@@ -3836,7 +3836,7 @@
           "enabled": true
         },
         {
-          "__if": "inputs.languages == Portuguese (Brazil)",
+          "__if": "inputs.languages == Portuguese (Brazil) or inputs.languages == Portuguese,Portuguese (Brazil) or inputs.languages == Portuguese (Brazil),Portuguese",
           "expression": "/*Non-PT*/ originalLanguage != 'Portuguese' and isAnime ? negate(merge(regexMatched(streams, 'PT-BR Dual', 'PT-BR Dub', 'National', 'PT-PT', 'PT Sites', 'PT-BR Subbed'), language(streams, 'Portuguese', 'Portuguese (Brazil)'), subtitle(streams, 'Portuguese', 'Portuguese (Brazil)')), streams) : originalLanguage != 'Portuguese' ? negate(merge(regexMatched(streams, 'PT-BR Dual', 'PT-BR Dub', 'National', 'PT-PT', 'PT Sites', 'Dual'), language(streams, 'Portuguese', 'Portuguese (Brazil)')), streams) : []",
           "score": -10000,
           "enabled": true
