@@ -3571,23 +3571,43 @@
         "enabled": true
       },
       {
-        "__if": "inputs.LanguagePassthrough.subLanguage != none and !inputs.LanguagePassthrough.subLanguagePin and !inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "__if": "inputs.LanguagePassthrough.subLanguage != none and !inputs.LanguagePassthrough.subLanguagePin and !inputs.LanguagePassthrough.subLanguageAnimeOnly and inputs.LanguagePassthrough.subLanguage != Portuguese (Brazil)",
         "expression": "/*Top {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded')",
         "enabled": true
       },
       {
-        "__if": "inputs.LanguagePassthrough.subLanguage != none and inputs.LanguagePassthrough.subLanguagePin and !inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "__if": "inputs.LanguagePassthrough.subLanguage == Portuguese (Brazil) and !inputs.LanguagePassthrough.subLanguagePin and !inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "expression": "/*Top {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded')",
+        "enabled": true
+      },
+      {
+        "__if": "inputs.LanguagePassthrough.subLanguage != none and inputs.LanguagePassthrough.subLanguagePin and !inputs.LanguagePassthrough.subLanguageAnimeOnly and inputs.LanguagePassthrough.subLanguage != Portuguese (Brazil)",
         "expression": "/*Pin {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ pin(passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded'), 'top')",
         "enabled": true
       },
       {
-        "__if": "inputs.LanguagePassthrough.subLanguage != none and inputs.LanguagePassthrough.subLanguage != English and !inputs.LanguagePassthrough.subLanguagePin and inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "__if": "inputs.LanguagePassthrough.subLanguage == Portuguese (Brazil) and inputs.LanguagePassthrough.subLanguagePin and !inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "expression": "/*Pin {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ pin(passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded'), 'top')",
+        "enabled": true
+      },
+      {
+        "__if": "inputs.LanguagePassthrough.subLanguage != none and inputs.LanguagePassthrough.subLanguage != English and !inputs.LanguagePassthrough.subLanguagePin and inputs.LanguagePassthrough.subLanguageAnimeOnly and inputs.LanguagePassthrough.subLanguage != Portuguese (Brazil)",
         "expression": "/*Anime Only {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ isAnime ? passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded') : []",
         "enabled": true
       },
       {
-        "__if": "inputs.LanguagePassthrough.subLanguage != none and inputs.LanguagePassthrough.subLanguage != English and inputs.LanguagePassthrough.subLanguagePin and inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "__if": "inputs.LanguagePassthrough.subLanguage == Portuguese (Brazil) and !inputs.LanguagePassthrough.subLanguagePin and inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "expression": "/*Anime Only {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ isAnime ? passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded') : []",
+        "enabled": true
+      },
+      {
+        "__if": "inputs.LanguagePassthrough.subLanguage != none and inputs.LanguagePassthrough.subLanguage != English and inputs.LanguagePassthrough.subLanguagePin and inputs.LanguagePassthrough.subLanguageAnimeOnly and inputs.LanguagePassthrough.subLanguage != Portuguese (Brazil)",
         "expression": "/*Pin Anime Only {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ isAnime ? pin(passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded'), 'top') : []",
+        "enabled": true
+      },
+      {
+        "__if": "inputs.LanguagePassthrough.subLanguage == Portuguese (Brazil) and inputs.LanguagePassthrough.subLanguagePin and inputs.LanguagePassthrough.subLanguageAnimeOnly",
+        "expression": "/*Pin Anime Only {{inputs.LanguagePassthrough.subLanguageAmount}} {{inputs.LanguagePassthrough.subLanguage}} Subtitle Passthrough*/ isAnime ? pin(passthrough(slice(subtitles(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.subLanguage}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.subLanguageAmount}}), 'excluded'), 'top') : []",
         "enabled": true
       },
       {
