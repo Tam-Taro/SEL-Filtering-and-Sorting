@@ -4812,24 +4812,6 @@
                 "category": "HTTP"
               },
               {
-                "__if": "inputs.includeAddon.p2pAddons",
-                "type": "torrentio",
-                "instanceId": "4ef",
-                "enabled": true,
-                "options": {
-                  "name": "Torrentio",
-                  "timeout": "{{inputs.includeAddon.timeout}}",
-                  "resources": [
-                    "stream"
-                  ],
-                  "providers": [],
-                  "useMultipleInstances": false,
-                  "mediaTypes": [],
-                  "url": "https://torrentio.stremio.ru/manifest.json"
-                },
-                "category": "P2P"
-              },
-              {
                 "type": "webstreamr",
                 "instanceId": "645",
                 "enabled": true,
@@ -5023,17 +5005,17 @@
                 ],
                 "url": "",
                 "mediaTypes": [],
-                "includeP2P": {
-                  "__switch": "inputs.includeAddon.p2pAddons",
-                  "cases": {
-                    "true": true,
-                    "false": false
-                  },
-                  "default": false
-                },
+                "includeP2P": false,
                 "useMultipleInstances": false
               },
-              "category": "Debrid"
+              "category": {
+                "__switch": "inputs.includeAddon.p2pAddons",
+                "cases": {
+                  "true": "Mix",
+                  "false": "Debrid"
+                },
+                "default": "Debrid"
+              }
             },
             {
               "type": "meteor",
@@ -5045,14 +5027,7 @@
                 "resources": [
                   "stream"
                 ],
-                "includeP2P": {
-                  "__switch": "inputs.includeAddon.p2pAddons",
-                  "cases": {
-                    "true": true,
-                    "false": false
-                  },
-                  "default": false
-                },
+                "includeP2P": false,
                 "removeTrash": false,
                 "useMultipleInstances": false,
                 "mediaTypes": [],
@@ -5137,7 +5112,14 @@
                 "providers": [],
                 "useMultipleInstances": false
               },
-              "category": "Debrid"
+              "category": {
+                "__switch": "inputs.includeAddon.p2pAddons",
+                "cases": {
+                  "true": "Mix",
+                  "false": "Debrid"
+                },
+                "default": "Debrid"
+              }
             },
             {
               "__if": "inputs.includeAddon.debridio",
@@ -5169,14 +5151,7 @@
                 "nudityFilter": [],
                 "mediaTypes": [],
                 "url": "",
-                "includeP2P": {
-                  "__switch": "inputs.includeAddon.p2pAddons",
-                  "cases": {
-                    "true": true,
-                    "false": false
-                  },
-                  "default": false
-                }
+                "includeP2P": false
               },
               "category": {
                 "__switch": "inputs.includeAddon.p2pAddons",
@@ -5346,24 +5321,6 @@
                 "url": ""
               },
               "category": "HTTP"
-            },
-            {
-              "__if": "inputs.includeAddon.p2pAddons",
-              "type": "torrentio",
-              "instanceId": "4efp2p",
-              "enabled": true,
-              "options": {
-                "name": "Torrentio",
-                "timeout": "{{inputs.includeAddon.timeout}}",
-                "resources": [
-                  "stream"
-                ],
-                "providers": [],
-                "useMultipleInstances": false,
-                "mediaTypes": [],
-                "url": "https://torrentio.stremio.ru/manifest.json"
-              },
-              "category": "P2P"
             },
             {
               "__if": "inputs.includeAddon.subtitleLanguages and inputs.includeAddon.subtitleLanguages != disabled",
@@ -5661,7 +5618,14 @@
         "precacheFailover": false
       },
       "serviceWrap": {
-        "enabled": false,
+        "enabled": {
+          "__switch": "inputs.includeAddon.p2pAddons",
+          "cases": {
+            "true": true,
+            "false": false
+          },
+          "default": false
+        },
         "reconfigureService": false
       },
       "remuxDb": {
