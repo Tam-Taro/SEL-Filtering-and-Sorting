@@ -5008,7 +5008,14 @@
                 "includeP2P": false,
                 "useMultipleInstances": false
               },
-              "category": "Debrid"
+              "category": {
+                "__switch": "inputs.includeAddon.p2pAddons",
+                "cases": {
+                  "true": "Mix",
+                  "false": "Debrid"
+                },
+                "default": "Debrid"
+              }
             },
             {
               "type": "meteor",
@@ -5105,7 +5112,14 @@
                 "providers": [],
                 "useMultipleInstances": false
               },
-              "category": "Debrid"
+              "category": {
+                "__switch": "inputs.includeAddon.p2pAddons",
+                "cases": {
+                  "true": "Mix",
+                  "false": "Debrid"
+                },
+                "default": "Debrid"
+              }
             },
             {
               "__if": "inputs.includeAddon.debridio",
