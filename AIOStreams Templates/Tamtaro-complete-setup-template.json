@@ -3546,13 +3546,23 @@
         "enabled": true
       },
       {
-        "__if": "inputs.LanguagePassthrough.language != none and inputs.LanguagePassthrough.language != English and !inputs.LanguagePassthrough.languagePin and inputs.LanguagePassthrough.languageAnimeOnly",
+        "__if": "inputs.LanguagePassthrough.language != none and inputs.LanguagePassthrough.language != English and !inputs.LanguagePassthrough.languagePin and inputs.LanguagePassthrough.languageAnimeOnly and inputs.LanguagePassthrough.language != Portuguese (Brazil)",
         "expression": "/*Anime Only {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ isAnime ? passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded') : []",
         "enabled": true
       },
       {
-        "__if": "inputs.LanguagePassthrough.language != none and inputs.LanguagePassthrough.language != English and inputs.LanguagePassthrough.languagePin and inputs.LanguagePassthrough.languageAnimeOnly",
+        "__if": "inputs.LanguagePassthrough.language == Portuguese (Brazil) and !inputs.LanguagePassthrough.languagePin and inputs.LanguagePassthrough.languageAnimeOnly",
+        "expression": "/*Anime Only {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ isAnime ? passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded') : []",
+        "enabled": true
+      },
+      {
+        "__if": "inputs.LanguagePassthrough.language != none and inputs.LanguagePassthrough.language != English and inputs.LanguagePassthrough.languagePin and inputs.LanguagePassthrough.languageAnimeOnly and inputs.LanguagePassthrough.language != Portuguese (Brazil)",
         "expression": "/*Pin Anime Only {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ isAnime ? pin(passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded'), 'top') : []",
+        "enabled": true
+      },
+      {
+        "__if": "inputs.LanguagePassthrough.language == Portuguese (Brazil) and inputs.LanguagePassthrough.languagePin and inputs.LanguagePassthrough.languageAnimeOnly",
+        "expression": "/*Pin Anime Only {{inputs.LanguagePassthrough.languageAmount}} {{inputs.LanguagePassthrough.language}} Passthrough*/ isAnime ? pin(passthrough(slice(language(merge(cached(streams), type(streams, 'p2p','http','usenet','stremio-usenet')), '{{inputs.LanguagePassthrough.language}}', 'Portuguese'), 0, {{inputs.LanguagePassthrough.languageAmount}}), 'excluded'), 'top') : []",
         "enabled": true
       },
       {
@@ -3857,7 +3867,7 @@
         },
         {
           "__if": "inputs.languages == Portuguese (Brazil) or inputs.languages == Portuguese,Portuguese (Brazil) or inputs.languages == Portuguese (Brazil),Portuguese",
-          "expression": "/*Non-PT*/ originalLanguage != 'Portuguese' and isAnime ? negate(merge(regexMatched(streams, 'PT-BR Dual', 'PT-BR Dub', 'National', 'PT-PT', 'PT Sites', 'PT-BR Subbed'), language(streams, 'Portuguese', 'Portuguese (Brazil)'), subtitle(streams, 'Portuguese', 'Portuguese (Brazil)')), streams) : originalLanguage != 'Portuguese' ? negate(merge(regexMatched(streams, 'PT-BR Dual', 'PT-BR Dub', 'National', 'PT-PT', 'PT Sites', 'Dual'), language(streams, 'Portuguese', 'Portuguese (Brazil)')), streams) : []",
+          "expression": "/*Non-PT*/ originalLanguage != 'Portuguese' and isAnime ? negate(merge(regexMatched(streams, 'PT-BR Dual', 'PT-BR Dub', 'National', 'PT-PT', 'PT Sites', 'PT-BR Subbed'), language(streams, 'Portuguese', 'Portuguese (Brazil)'), subtitle(streams, 'Portuguese', 'Portuguese (Brazil)')), streams) : originalLanguage != 'Portuguese' ? negate(merge(regexMatched(streams, 'PT-BR Dual', 'PT-BR Dub', 'National', 'PT-PT', 'PT Sites', 'Dual', 'PT-BR Subbed'), language(streams, 'Portuguese', 'Portuguese (Brazil)'), subtitle(streams, 'Portuguese', 'Portuguese (Brazil)')), streams) : []",
           "score": -10000,
           "enabled": true
         },
