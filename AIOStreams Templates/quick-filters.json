@@ -1,0 +1,123 @@
+{
+  "quickFilters": [
+    {
+      "name": "Torbox ·",
+      "query": "torbox",
+      "fields": [
+        "service"
+      ]
+    },
+    {
+      "name": "Real Debrid ·",
+      "query": "realdebrid",
+      "fields": [
+        "service"
+      ]
+    },
+    {
+      "name": "Premiumize ·",
+      "query": "premiumize",
+      "fields": [
+        "service"
+      ]
+    },
+    {
+      "name": "AllDebrid ·",
+      "query": "alldebrid",
+      "fields": [
+        "service"
+      ]
+    },
+    {
+      "name": "Torrin ·",
+      "query": "torrin",
+      "fields": [
+        "service"
+      ]
+    },
+    {
+      "name": "Usenet ·",
+      "query": "ⁿᶻᵇ",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "name": "HTTP ·",
+      "query": "ʷᵉᵇ",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "name": "Live ·",
+      "query": "ˡᶦᵛᵉ",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "name": "4K ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?(4k|2160(p|i)?)|u(ltra)?[ .\\-_]?hd|3840\\s?x\\s?(\\d{4}))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "2K ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?(1440(p|i)?)|2k|w?q(uad)?[ .\\-_]?hd|2560\\s?x(\\d{4}))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "1080P ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?(1080(p|i)?)|f(ull)?[ .\\-_]?hd|1920\\s?x\\s?(\\d{3,4}))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "720P ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?((720|800)(p|i)?)|hd|1280\\s?x\\s?(\\d{3,4}))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "576P ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?((576|534)(p|i)?))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "480P ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?(480(p|i)?)|sd)(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "360P ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?(360(p|i)?))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "240P ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?(240(p|i)?))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    },
+    {
+      "name": "144P ·",
+      "query": "/(?:^|[\\s\\[(_\\-.,])(?:(bd|hd|m)?(144(p|i)?))(?=[\\s\\[(\\)\\]_.\\-,]|$)/",
+      "fields": [
+        "resolution"
+      ]
+    }
+  ]
+}
