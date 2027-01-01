@@ -1,0 +1,135 @@
+{"_meta": {
+    "name": "Tamtaro Quick Filters",
+    "version": "1.0.0",
+    "description": "Quick filters for stream types (Debrid, Usenet, P2P, HTTP, Live) and resolutions (4K–144p), covering both AIOStreams fields and Tamtaro formatter as fallback text.",
+    "updated": "2026-12-31"
+  },
+  "quickFilters": [ 
+    {
+      "name": "Debrid ·",
+      "query": "/debrid|    ​​‍‍‍​/",
+      "fields": [
+        "name",
+        "description",
+        "type"
+      ]
+    },
+    {
+      "name": "Usenet ·",
+      "query": "/ⁿᶻᵇ|usenet|stremio-usenet/",
+      "fields": [
+        "name",
+        "description",
+        "type"
+      ]
+    },
+    {
+      "name": "P2P ·",
+      "query": "/ᵖ²ᵖ|p2p/",
+      "fields": [
+        "name",
+        "description",
+        "type"
+      ]
+    },
+    {
+      "name": "HTTP ·",
+      "query": "/ʷᵉᵇ|http/",
+      "fields": [
+        "name",
+        "description",
+        "type"
+      ]
+    },
+    {
+      "name": "Live ·",
+      "query": "/ˡᶦᵛᵉ|live/",
+      "fields": [
+        "name",
+        "description",
+        "type"
+      ]
+    },
+{
+      "name": "4K ·",
+      "query": "/2160p|4k|uhd/",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "2K ·",
+      "query": "/1440p|2k/",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "1080P ·",
+      "query": "/1080p|fhd/",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "720P ·",
+      "query": "/720p|hd/",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "576P ·",
+      "query": "576p",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "480P ·",
+      "query": "480p",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "360P ·",
+      "query": "360p",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "240P ·",
+      "query": "240p",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    },
+    {
+      "name": "144P ·",
+      "query": "144p",
+      "fields": [
+        "name",
+        "description",
+        "resolution"
+      ]
+    }
+  ]
+}
