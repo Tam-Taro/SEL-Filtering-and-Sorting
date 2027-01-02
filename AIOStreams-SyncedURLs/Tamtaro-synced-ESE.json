@@ -1,6 +1,10 @@
 [
   {
-    "expression": "/*ESE v2.1.20 [git.tamtaro.de]*/[]",
+    "expression": "/*ESE v2.1.21 [git.tamtaro.de]*/[]",
+    "enabled": true
+  },
+  {
+    "expression": "/*Pin 5x DCP Quality*/ title == 'Avengers: Doomsday' ? pin(passthrough(slice(keywords(streams,'all','dcp.remux','dcp.sdr'),0,5))) : []",
     "enabled": true
   },
   {
@@ -8,7 +12,7 @@
     "enabled": true
   },
   {
-    "expression": "/*Problematic Title Discard*/ merge(title == 'Love Island USA' ? negate(keyword(streams,'filename,folderName', 'Love Island USA', 'Love Island US', '2019'), streams) :[], title == 'Dark Matter' and year == 2015 ? negate(merge(age(streams, 21600), keyword(streams, 'filename,folderName', '2015')), keyword(streams, 'filename,folderName', '2024', '2160p', 'ATVP', 'APTV', 'AMZN', 'EZTVx.to')) : title == 'Sword Art Online' and season == 1? keyword(streams, 'filename,folderName', 'II', 'Alicization', 'War of Underworld') : title == 'Sword Art Online' and season == 2? keyword(streams, 'filename,folderName', 'Alicization', 'War of Underworld') : [], title == 'Bleach' and season != 1 and season !=17 ? seasonPack(keyword(streams, 'filename,folderName','S01'), 'onlySeasons') : [], title == 'Top Gear Australia' ? negate(keyword(streams,'filename,folderName', 'Top Gear Australia', '2019'), streams) :[],title=='The Family' and originalLanguage=='Turkish'? negate(keyword(streams,'filename,folderName','Aile'), streams):[], title=='Deutschland' and year==2015 and season ==1? negate(keyword(streams,'filename,folderName','86','89'), streams) : [], title=='This is England' and year==2010 and season ==1? negate(keyword(streams,'filename,folderName','88','90'), streams): [], title == 'Black Clover' and season == 2 ? merge((daysSinceRelease >= 0) ? age(streams, ((daysSinceRelease + 1) * 24), 99999999) : streams, keyword(streams, 'filename,folderName', 's01'), seasonPack(streams,'onlySeasons')) : [])",
+    "expression": "/*Problematic Title Discard*/ merge(title == 'Love Island USA' ? negate(keyword(streams,'filename,folderName', 'Love Island USA', 'Love Island US', '2019'), streams) :[], title == 'Dark Matter' and year == 2015 ? negate(merge(age(streams, 21600), keyword(streams, 'filename,folderName', '2015')), keyword(streams, 'filename,folderName', '2024', '2160p', 'ATVP', 'APTV', 'AMZN', 'EZTVx.to')) : title == 'Sword Art Online' and season == 1? keyword(streams, 'filename,folderName', 'II', 'Alicization', 'War of Underworld') : title == 'Sword Art Online' and season == 2? keyword(streams, 'filename,folderName', 'Alicization', 'War of Underworld') : [], title == 'Bleach' and season != 1 and season !=17 ? seasonPack(keyword(streams, 'filename,folderName','S01'), 'onlySeasons') : [], title == 'Top Gear Australia' ? negate(keyword(streams,'filename,folderName', 'Top Gear Australia', '2019'), streams) :[],title=='The Family' and originalLanguage=='Turkish'? negate(keyword(streams,'filename,folderName','Aile'), streams):[], title=='Deutschland' and year==2015 and season ==1? negate(keyword(streams,'filename,folderName','86','89'), streams) : [], title=='This is England' and year==2010 and season ==1? negate(keyword(streams,'filename,folderName','88','90'), streams): [], title == 'Black Clover' and season == 2 ? merge((daysSinceRelease >= 0) ? age(streams, ((daysSinceRelease + 1) * 24), 99999999) : streams, keyword(streams, 'filename,folderName', 's01'), seasonPack(streams,'onlySeasons')) : [], title == 'Digimon Tamers' ? negate(keyword(streams,'filename,folderName','Digimon Tamers'), streams) : [])",
     "enabled": true
   },
   {
@@ -16,7 +20,7 @@
     "enabled": true
   },
   {
-    "expression": "/*Multi-Ep Anime*/ queryType == 'anime.series' ? multiEpisode(streams) : []",
+    "expression": "/*Multi-Ep Anime*/ queryType == 'anime.series' and  title != 'Digimon Tamers'? multiEpisode(streams) : []",
     "enabled": true
   },
   {
