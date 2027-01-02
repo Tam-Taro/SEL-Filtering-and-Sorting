@@ -1,4 +1,18 @@
 # Changelog
+## 3.2.14 (2026-12-10)
+**New**
+- Portuguese (Brazil) support, applied when `Portuguese (Brazil)` is among your Required Languages:
+  - New synced regexes (`Tamtaro-synced-portuguese-regex.json`): `PT-BR Dual`, `Dual`, `PT-BR Dub`, `National`, `PT-BR Subbed`, `PT-PT` and `PT Sites`
+  - New synced SEL scoring (`Tamtaro-synced-portuguese-RSE.json`): `PT Original` +11000 (Portuguese-language titles), `PT-BR Dual` +11000, `PT-BR Dub` +10000, `PT-PT` +5000 (European Portuguese, which doesn't get the PT-BR scores) and `PT-BR Subbed` +500 (original audio with PT-BR subtitles)
+  - `PT-BR Language Passthrough` ISE: keeps Brazilian releases the parser doesn't tag as Portuguese (`Dublado`, `Dublagem`, `Nacional`, `Dual Áudio`…) from being removed by the language filter
+  - `Non-PT` -10000 when Required Languages is only `Portuguese (Brazil)` (or it plus `Portuguese`), so the Low SEL Score logic drops releases with neither PT-BR audio nor PT-BR subtitles
+  - SeaDex removed from sort order if `Portuguese (Brazil)` is selected and English isn't one of your selected languages
+  - For the best experience, set `Portuguese (Brazil)` in "Language Passthrough Options" -> "Language Passthrough" and "Embedded Subtitle Passthrough", so dubbed and PT-BR subtitled results aren't cut by the SELect Engine
+- `PT-BR Group` moved to its own Portuguese (Brazil) ranked section, with new aliases for Brazilian release groups written as the parser reads them
+
+**Update**
+- Language & Subtitle Passthrough (all variants: Top, Pin, Anime Only, Pin Anime Only) with `Portuguese (Brazil)` selected now also keeps streams tagged `Portuguese`, since most sources don't tell PT-BR from PT apart
+
 ## 3.2.13 (2026-10-18)
 **New**
 - New Variant added: `1080P`

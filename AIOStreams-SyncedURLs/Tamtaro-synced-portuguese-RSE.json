@@ -1,0 +1,37 @@
+[
+  {
+    "expression": "/*#𝙲𝚞𝚜𝚝𝚘𝚖 𝙿𝚘𝚛𝚝𝚞𝚐𝚞𝚎𝚜𝚎 (𝙱𝚛𝚊𝚣𝚒𝚕) 𝙿𝚛𝚘𝚏𝚒𝚕𝚎 to use with 𝚅𝚒𝚍𝚑𝚒𝚗'𝚜 English 𝚁𝚊𝚗𝚔𝚎𝚍 𝚁𝚎𝚐𝚎𝚡𝚎𝚜*/ []",
+    "score": 0,
+    "enabled": true
+  },
+  {
+    "expression": "/*Portuguese RSE v0.1.0*/[]",
+    "score": 0,
+    "enabled": true
+  },
+  {
+    "expression": "/*PT Original*/ (originalLanguage == 'Portuguese') ? negate(regexMatched(streams, 'PT-PT'), merge(language(streams, 'Portuguese (Brazil)', 'Portuguese'), regexMatched(streams, 'National'))) : []",
+    "score": 11000,
+    "enabled": true
+  },
+  {
+    "expression": "/*PT-BR Dual*/ (originalLanguage != 'Portuguese') ? negate(regexMatched(streams, 'PT-PT'), merge(regexMatched(streams, 'PT-BR Dual'), regexMatched(merge(regexMatched(streams, 'PT-BR Dub', 'National', 'PT Sites'), language(streams, 'Portuguese (Brazil)', 'Portuguese')), 'Dual'), language(language(streams, 'Portuguese (Brazil)', 'Portuguese'), 'Original'))) : []",
+    "score": 11000,
+    "enabled": true
+  },
+  {
+    "expression": "/*PT-BR Dub*/ (originalLanguage != 'Portuguese') ? negate(merge(merge(regexMatched(streams, 'PT-BR Dual'), regexMatched(merge(regexMatched(streams, 'PT-BR Dub', 'National', 'PT Sites'), language(streams, 'Portuguese (Brazil)', 'Portuguese')), 'Dual'), language(language(streams, 'Portuguese (Brazil)', 'Portuguese'), 'Original')), regexMatched(streams, 'PT-PT')), merge(language(streams, 'Portuguese (Brazil)', 'Portuguese'), regexMatched(streams, 'PT-BR Dub', 'National'))) : []",
+    "score": 10000,
+    "enabled": true
+  },
+  {
+    "expression": "/*#European Portuguese*/ /*PT-PT*/ regexMatched(streams, 'PT-PT')",
+    "score": 5000,
+    "enabled": true
+  },
+  {
+    "expression": "/*#Original Audio + PT-BR Subs*/ /*PT-BR Subbed*/ negate(language(streams, 'Portuguese (Brazil)', 'Portuguese'), merge(regexMatched(streams, 'PT-BR Subbed'), subtitle(streams, 'Portuguese (Brazil)', 'Portuguese')))",
+    "score": 500,
+    "enabled": true
+  }
+]
